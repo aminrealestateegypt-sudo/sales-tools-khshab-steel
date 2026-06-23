@@ -1,5 +1,5 @@
 import React from 'react'
-import { TARGET_300M, K36_UNITS, PROJECTS } from '../data'
+import { TARGET_300M, K36_UNITS } from '../data'
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 
 const fmt = (n) => new Intl.NumberFormat('ar-EG').format(n)
@@ -25,18 +25,20 @@ const monthlyTarget = [
   { month: 'ديسمبر', actual: 0, target: 25 },
 ]
 
-function KPI({ label, value, sub, color = 'amber' }) {
-  const colors = {
-    amber: 'from-amber-600/20 to-amber-500/5 border-amber-500/30 text-amber-400',
-    green: 'from-green-600/20 to-green-500/5 border-green-500/30 text-green-400',
-    blue:  'from-blue-600/20 to-blue-500/5 border-blue-500/30 text-blue-400',
-    red:   'from-red-600/20 to-red-500/5 border-red-500/30 text-red-400',
-  }
+const KPI_STYLES = {
+  gold:   { bg: 'var(--gold-subtle)',                border: 'var(--gold-border2)', value: 'var(--gold)'   },
+  green:  { bg: 'rgba(127,232,160,0.08)',            border: 'rgba(127,232,160,0.3)', value: '#7FE8A0'     },
+  blue:   { bg: 'rgba(147,197,253,0.08)',            border: 'rgba(147,197,253,0.3)', value: '#93C5FD'     },
+  red:    { bg: 'rgba(232,127,127,0.08)',            border: 'rgba(232,127,127,0.3)', value: '#E87F7F'     },
+}
+
+function KPI({ label, value, sub, color = 'gold' }) {
+  const s = KPI_STYLES[color]
   return (
-    <div className={`card bg-gradient-to-br ${colors[color]}`}>
-      <p className="text-gray-400 text-sm mb-1">{label}</p>
-      <p className={`text-2xl font-bold ${colors[color].split(' ').pop()}`}>{value}</p>
-      {sub && <p className="text-gray-500 text-xs mt-1">{sub}</p>}
+    <div className="rounded-xl p-5 bracket-box" style={{ background: s.bg, border: `1px solid ${s.border}` }}>
+      <p className="section-label mb-2">{label}</p>
+      <p className="text-2xl font-bold" style={{ color: s.value }}>{value}</p>
+      {sub && <p className="text-xs mt-1" style={{ color: 'var(--ink-200)' }}>{sub}</p>}
     </div>
   )
 }
@@ -48,36 +50,36 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white">لوحة القيادة</h2>
-          <p className="text-gray-400 text-sm">الهدف السنوي: 300 مليون جنيه</p>
+          <h2 className="text-2xl font-bold" style={{ color: 'var(--cream)' }}>لوحة القيادة</h2>
+          <p className="section-label mt-1">الهدف السنوي: ٣٠٠ مليون جنيه</p>
         </div>
         <div className="text-left">
-          <p className="text-gray-400 text-xs">آخر تحديث</p>
-          <p className="text-white text-sm font-medium">{new Date().toLocaleDateString('ar-EG')}</p>
+          <p className="section-label">آخر تحديث</p>
+          <p className="text-sm font-medium mt-1" style={{ color: 'var(--cream-muted)' }}>{new Date().toLocaleDateString('ar-EG')}</p>
         </div>
       </div>
 
       {/* Progress Bar */}
-      <div className="card">
+      <div className="card bracket-box">
         <div className="flex justify-between items-center mb-3">
-          <span className="font-bold text-lg text-white">التقدم نحو هدف 300M</span>
-          <span className="text-amber-400 font-bold text-xl">{pct}%</span>
+          <span className="font-bold" style={{ color: 'var(--cream)' }}>التقدم نحو هدف 300M</span>
+          <span className="text-xl font-bold" style={{ color: 'var(--gold)' }}>{pct}%</span>
         </div>
-        <div className="w-full bg-[#141824] rounded-full h-4">
+        <div className="w-full rounded-full h-3" style={{ background: 'var(--ink-700)' }}>
           <div
-            className="gold-gradient h-4 rounded-full transition-all duration-700"
-            style={{ width: `${Math.max(pct, 1)}%` }}
+            className="gold-gradient h-3 rounded-full transition-all duration-700"
+            style={{ width: `${Math.max(parseFloat(pct), 1)}%` }}
           />
         </div>
         <div className="flex justify-between text-sm mt-2">
-          <span className="text-green-400">محقق: {fmtM(soldValue)} ج</span>
-          <span className="text-gray-400">المتبقي: {fmtM(TARGET_300M - soldValue)} ج</span>
+          <span style={{ color: '#7FE8A0' }}>محقق: {fmtM(soldValue)} ج</span>
+          <span style={{ color: 'var(--ink-200)' }}>المتبقي: {fmtM(TARGET_300M - soldValue)} ج</span>
         </div>
       </div>
 
       {/* KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <KPI label="قيمة المحفظة (K36)" value={fmtM(k36Total) + ' ج'} sub="60.5M EGP" color="amber" />
+        <KPI label="قيمة المحفظة (K36)" value={fmtM(k36Total) + ' ج'} sub="60.5M EGP" color="gold" />
         <KPI label="وحدات متاحة" value={`${available} / ${K36_UNITS.length}`} sub="K36 — بيت الوطن" color="green" />
         <KPI label="وحدات محجوزة" value={reserved} sub={`قيمة: ${fmtM(soldValue)} ج`} color="blue" />
         <KPI label="متابعين الصفحة" value="15" sub="فيسبوك — نمو مطلوب" color="red" />
@@ -85,48 +87,52 @@ export default function Dashboard() {
 
       {/* Chart */}
       <div className="card">
-        <h3 className="font-bold text-white mb-4">مسار الوصول لـ 300M (مليون جنيه/شهر)</h3>
+        <h3 className="font-bold mb-1" style={{ color: 'var(--cream)' }}>مسار الوصول لـ 300M</h3>
+        <p className="section-label mb-4">مليون جنيه / شهر</p>
         <ResponsiveContainer width="100%" height={200}>
           <AreaChart data={monthlyTarget}>
             <defs>
               <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#d97706" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#d97706" stopOpacity={0} />
+                <stop offset="5%" stopColor="#C9A96E" stopOpacity={0.35} />
+                <stop offset="95%" stopColor="#C9A96E" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <XAxis dataKey="month" tick={{ fill: '#9ca3af', fontSize: 11 }} />
-            <YAxis tick={{ fill: '#9ca3af', fontSize: 11 }} />
+            <XAxis dataKey="month" tick={{ fill: 'var(--ink-200)', fontSize: 10 }} />
+            <YAxis tick={{ fill: 'var(--ink-200)', fontSize: 10 }} />
             <Tooltip
-              contentStyle={{ background: '#1e2433', border: '1px solid #2d3748', borderRadius: 8 }}
-              labelStyle={{ color: '#f3f4f6' }}
+              contentStyle={{ background: 'var(--ink-800)', border: '1px solid var(--gold-border)', borderRadius: 8 }}
+              labelStyle={{ color: 'var(--cream)' }}
             />
-            <Area type="monotone" dataKey="target" stroke="#d97706" fill="url(#goldGrad)" name="الهدف (M)" strokeWidth={2} />
-            <Area type="monotone" dataKey="actual" stroke="#10b981" fill="none" name="الفعلي (M)" strokeWidth={2} strokeDasharray="4 4" />
+            <Area type="monotone" dataKey="target" stroke="#C9A96E" fill="url(#goldGrad)" name="الهدف (M)" strokeWidth={2} />
+            <Area type="monotone" dataKey="actual" stroke="#7FE8A0" fill="none" name="الفعلي (M)" strokeWidth={2} strokeDasharray="4 4" />
           </AreaChart>
         </ResponsiveContainer>
-        <p className="text-gray-500 text-xs text-center mt-2">الهدف: 25M/شهر × 12 = 300M سنوياً</p>
+        <p className="section-label text-center mt-2">الهدف: 25M/شهر × 12 = 300M سنوياً</p>
       </div>
 
       {/* Roadmap */}
       <div className="card">
-        <h3 className="font-bold text-white mb-4">خطة التوسع — 4 محاور رئيسية</h3>
-        <div className="grid md:grid-cols-2 gap-4">
+        <h3 className="font-bold mb-1" style={{ color: 'var(--cream)' }}>خطة التوسع</h3>
+        <p className="section-label mb-4">4 محاور رئيسية للنمو</p>
+        <div className="grid md:grid-cols-2 gap-3">
           {[
-            { phase: '1', title: 'تفعيل K36', desc: 'إغلاق الـ 15 وحدة = 60.5M EGP', icon: '🏗️', status: 'جارٍ', color: 'amber' },
-            { phase: '2', title: 'إضافة مشاريع جديدة', desc: '3-4 مشاريع × 60M = 180-240M', icon: '🏙️', status: 'مطلوب', color: 'blue' },
-            { phase: '3', title: 'الظهور الرقمي', desc: 'Facebook + Instagram + Leads System', icon: '📱', status: 'مطلوب', color: 'green' },
-            { phase: '4', title: 'شبكة الوسطاء', desc: 'بروكرز + إحالات = مبيعات بدون إعلانات', icon: '🤝', status: 'مطلوب', color: 'purple' },
+            { title: 'تفعيل K36', desc: 'إغلاق الـ 15 وحدة = 60.5M EGP', icon: '🏗️', status: 'جارٍ', active: true },
+            { title: 'إضافة مشاريع جديدة', desc: '3-4 مشاريع × 60M = 180-240M', icon: '🏙️', status: 'مطلوب', active: false },
+            { title: 'الظهور الرقمي', desc: 'Facebook + Instagram + Leads System', icon: '📱', status: 'مطلوب', active: false },
+            { title: 'شبكة الوسطاء', desc: 'بروكرز + إحالات = مبيعات بدون إعلانات', icon: '🤝', status: 'مطلوب', active: false },
           ].map(item => (
-            <div key={item.phase} className="flex items-start gap-3 p-3 bg-[#141824] rounded-lg">
+            <div key={item.title} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'var(--ink-700)' }}>
               <span className="text-2xl">{item.icon}</span>
               <div className="flex-1">
                 <div className="flex justify-between items-start">
-                  <p className="font-bold text-white text-sm">{item.title}</p>
-                  <span className={`text-xs px-2 py-0.5 rounded-full ${
-                    item.status === 'جارٍ' ? 'bg-amber-500/20 text-amber-400' : 'bg-gray-700 text-gray-400'
-                  }`}>{item.status}</span>
+                  <p className="font-bold text-sm" style={{ color: 'var(--cream)' }}>{item.title}</p>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={
+                    item.active
+                      ? { background: 'var(--gold-subtle)', color: 'var(--gold)' }
+                      : { background: 'var(--ink-600)', color: 'var(--ink-200)' }
+                  }>{item.status}</span>
                 </div>
-                <p className="text-gray-400 text-xs mt-0.5">{item.desc}</p>
+                <p className="text-xs mt-0.5" style={{ color: 'var(--ink-200)' }}>{item.desc}</p>
               </div>
             </div>
           ))}

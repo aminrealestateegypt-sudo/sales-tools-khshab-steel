@@ -7,7 +7,6 @@ const phases = [
     icon: '📱',
     color: 'blue',
     timeline: 'شهر 1–3',
-    status: 'ابدأ الآن',
     target: 'جذب 300–500 Lead/شهر',
     actions: [
       {
@@ -41,9 +40,8 @@ const phases = [
     id: 2,
     title: 'حلول المستثمرين — استهداف أصحاب رأس المال',
     icon: '💼',
-    color: 'amber',
+    color: 'gold',
     timeline: 'شهر 1–6',
-    status: 'أولوية عالية',
     target: 'إغلاق 20% من الصفقات للاستثمار',
     actions: [
       {
@@ -80,7 +78,6 @@ const phases = [
     icon: '🏠',
     color: 'green',
     timeline: 'شهر 1–4',
-    status: 'أولوية عالية',
     target: 'رفع معدل التحويل من Lead لـ Sale',
     actions: [
       {
@@ -118,7 +115,6 @@ const phases = [
     icon: '🏙️',
     color: 'purple',
     timeline: 'شهر 3–12',
-    status: 'مطلوب للوصول للهدف',
     target: '4–5 مشاريع إضافية × 50M = 200–250M',
     actions: [
       {
@@ -151,11 +147,11 @@ const phases = [
   },
 ]
 
-const colorMap = {
-  blue:   { bg: 'bg-blue-500/10',   border: 'border-blue-500/30',   text: 'text-blue-400',   badge: 'bg-blue-500/20 text-blue-400'   },
-  amber:  { bg: 'bg-amber-500/10',  border: 'border-amber-500/30',  text: 'text-amber-400',  badge: 'bg-amber-500/20 text-amber-400'  },
-  green:  { bg: 'bg-green-500/10',  border: 'border-green-500/30',  text: 'text-green-400',  badge: 'bg-green-500/20 text-green-400'  },
-  purple: { bg: 'bg-purple-500/10', border: 'border-purple-500/30', text: 'text-purple-400', badge: 'bg-purple-500/20 text-purple-400' },
+const COLOR_MAP = {
+  blue:   { bg: 'rgba(147,197,253,0.07)',  border: 'rgba(147,197,253,0.3)',  text: '#93C5FD',         badge: { bg: 'rgba(147,197,253,0.15)', color: '#93C5FD' } },
+  gold:   { bg: 'var(--gold-subtle)',       border: 'var(--gold-border2)',    text: 'var(--gold)',     badge: { bg: 'var(--gold-subtle)', color: 'var(--gold)' } },
+  green:  { bg: 'rgba(127,232,160,0.07)',  border: 'rgba(127,232,160,0.3)',  text: '#7FE8A0',         badge: { bg: 'rgba(127,232,160,0.15)', color: '#7FE8A0' } },
+  purple: { bg: 'rgba(216,180,254,0.07)',  border: 'rgba(216,180,254,0.3)',  text: '#D8B4FE',         badge: { bg: 'rgba(216,180,254,0.15)', color: '#D8B4FE' } },
 }
 
 export default function GrowthPlan() {
@@ -164,24 +160,24 @@ export default function GrowthPlan() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-white">خطة التوسع — الوصول لـ 300M</h2>
-        <p className="text-gray-400 text-sm">4 محاور رئيسية للنمو في الظهور وتقديم الحلول للمستثمرين والمشترين</p>
+        <h2 className="text-2xl font-bold" style={{ color: 'var(--cream)' }}>خطة التوسع</h2>
+        <p className="section-label mt-1">4 محاور رئيسية للوصول لـ 300M</p>
       </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
-          { label: 'K36 متاح', value: '60.5M ج', sub: '14 وحدة', color: 'amber' },
+          { label: 'K36 متاح', value: '60.5M ج', sub: '14 وحدة', color: 'gold' },
           { label: 'هدف الليدز', value: '300+/شهر', sub: 'Facebook + Insta', color: 'blue' },
-          { label: 'هدف مشاريع جديدة', value: '4–5', sub: '200–240M EGP', color: 'purple' },
-          { label: 'هدف شبكة الوسطاء', value: '20–30', sub: '30% من المبيعات', color: 'green' },
+          { label: 'مشاريع جديدة', value: '4–5', sub: '200–240M EGP', color: 'purple' },
+          { label: 'شبكة الوسطاء', value: '20–30', sub: '30% من المبيعات', color: 'green' },
         ].map(item => {
-          const c = colorMap[item.color]
+          const c = COLOR_MAP[item.color]
           return (
-            <div key={item.label} className={`card ${c.bg} border ${c.border} text-center`}>
-              <p className={`text-xl font-bold ${c.text}`}>{item.value}</p>
-              <p className="text-white text-xs font-medium mt-0.5">{item.label}</p>
-              <p className="text-gray-500 text-xs">{item.sub}</p>
+            <div key={item.label} className="rounded-xl p-4 text-center bracket-box" style={{ background: c.bg, border: `1px solid ${c.border}` }}>
+              <p className="text-xl font-bold" style={{ color: c.text }}>{item.value}</p>
+              <p className="text-xs font-medium mt-0.5" style={{ color: 'var(--cream-muted)' }}>{item.label}</p>
+              <p className="section-label mt-0.5">{item.sub}</p>
             </div>
           )
         })}
@@ -190,10 +186,10 @@ export default function GrowthPlan() {
       {/* Phase Accordion */}
       <div className="space-y-3">
         {phases.map(phase => {
-          const c = colorMap[phase.color]
+          const c = COLOR_MAP[phase.color]
           const isOpen = open === phase.id
           return (
-            <div key={phase.id} className={`card border ${isOpen ? c.border : 'border-[#2d3748]'} transition-all`}>
+            <div key={phase.id} className="rounded-xl p-5 transition-all" style={{ background: 'var(--ink-800)', border: `1px solid ${isOpen ? c.border : 'var(--gold-border)'}` }}>
               <button
                 className="w-full flex items-center justify-between"
                 onClick={() => setOpen(isOpen ? null : phase.id)}
@@ -201,25 +197,25 @@ export default function GrowthPlan() {
                 <div className="flex items-center gap-3 text-right">
                   <span className="text-2xl">{phase.icon}</span>
                   <div>
-                    <p className="font-bold text-white text-sm">{phase.title}</p>
+                    <p className="font-bold text-sm" style={{ color: 'var(--cream)' }}>{phase.title}</p>
                     <div className="flex gap-2 mt-1 flex-wrap">
-                      <span className={`text-xs px-2 py-0.5 rounded-full ${c.badge}`}>{phase.timeline}</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-gray-700 text-gray-300">{phase.target}</span>
+                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: c.badge.bg, color: c.badge.color }}>{phase.timeline}</span>
+                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--ink-600)', color: 'var(--ink-200)' }}>{phase.target}</span>
                     </div>
                   </div>
                 </div>
-                <span className={`text-2xl transition-transform ${isOpen ? 'rotate-180' : ''} ${c.text}`}>⌄</span>
+                <span className="text-2xl transition-transform" style={{ transform: isOpen ? 'rotate(180deg)' : 'none', color: c.text }}>⌄</span>
               </button>
 
               {isOpen && (
-                <div className="mt-5 space-y-5 border-t border-[#2d3748] pt-5">
+                <div className="mt-5 space-y-5 pt-5" style={{ borderTop: '1px solid var(--gold-border)' }}>
                   {phase.actions.map(action => (
                     <div key={action.title}>
-                      <p className={`font-bold text-sm ${c.text} mb-2`}>▸ {action.title}</p>
+                      <p className="font-bold text-sm mb-2" style={{ color: c.text }}>▸ {action.title}</p>
                       <ul className="space-y-1.5">
                         {action.steps.map(step => (
-                          <li key={step} className="flex items-start gap-2 text-sm text-gray-300">
-                            <span className={`mt-0.5 text-xs ${c.text}`}>✓</span>
+                          <li key={step} className="flex items-start gap-2 text-sm" style={{ color: 'var(--cream-muted)' }}>
+                            <span className="mt-0.5 text-xs" style={{ color: c.text }}>✓</span>
                             <span>{step}</span>
                           </li>
                         ))}
@@ -234,31 +230,29 @@ export default function GrowthPlan() {
       </div>
 
       {/* 300M Math */}
-      <div className="card border-2 border-amber-500/40 bg-gradient-to-br from-amber-600/10 to-transparent">
-        <h3 className="font-bold text-white mb-4 text-center">معادلة الـ 300M</h3>
+      <div className="card bracket-box" style={{ borderColor: 'var(--gold-border2)', borderWidth: '1.5px', background: 'linear-gradient(135deg, var(--gold-subtle), transparent)' }}>
+        <h3 className="font-bold mb-4 text-center" style={{ color: 'var(--cream)' }}>معادلة الـ 300M</h3>
         <div className="space-y-3">
           {[
-            { project: 'K36 — بيت الوطن (15 وحدة)', value: 60.5, color: 'text-amber-400' },
-            { project: 'مشروع 94 — قيد الإضافة', value: 0, color: 'text-gray-500' },
-            { project: 'مشروع 3 (عاصمة إدارية)', value: 0, color: 'text-gray-500' },
-            { project: 'مشروع 4 (تجاري/فندقي)', value: 0, color: 'text-gray-500' },
-            { project: 'مشروع 5 (مخطط)', value: 0, color: 'text-gray-500' },
+            { project: 'K36 — بيت الوطن (15 وحدة)', value: 60.5, active: true },
+            { project: 'مشروع 2 — قيد الإضافة', value: 0, active: false },
+            { project: 'مشروع 3 (عاصمة إدارية)', value: 0, active: false },
+            { project: 'مشروع 4 (تجاري/فندقي)', value: 0, active: false },
+            { project: 'مشروع 5 (مخطط)', value: 0, active: false },
           ].map(item => (
             <div key={item.project} className="flex justify-between text-sm">
-              <span className="text-gray-400">{item.project}</span>
-              <span className={`font-bold ${item.color}`}>
+              <span style={{ color: item.active ? 'var(--cream-muted)' : 'var(--ink-300)' }}>{item.project}</span>
+              <span className="font-bold" style={{ color: item.active ? 'var(--gold)' : 'var(--ink-400)' }}>
                 {item.value > 0 ? `${item.value}M ج` : '—'}
               </span>
             </div>
           ))}
-          <div className="border-t border-amber-500/30 pt-3 flex justify-between">
-            <span className="text-white font-bold">الهدف الإجمالي</span>
-            <span className="text-amber-400 font-bold text-xl">300M ج</span>
+          <div className="flex justify-between pt-3" style={{ borderTop: '1px solid var(--gold-border)' }}>
+            <span className="font-bold" style={{ color: 'var(--cream)' }}>الهدف الإجمالي</span>
+            <span className="font-bold text-xl" style={{ color: 'var(--gold)' }}>300M ج</span>
           </div>
         </div>
-        <p className="text-gray-500 text-xs text-center mt-3">
-          K36 وحده = 20% من الهدف. المطلوب: إضافة 4 مشاريع بمستوى مماثل
-        </p>
+        <p className="section-label text-center mt-3">K36 وحده = 20% من الهدف — المطلوب: إضافة 4 مشاريع بمستوى مماثل</p>
       </div>
     </div>
   )
